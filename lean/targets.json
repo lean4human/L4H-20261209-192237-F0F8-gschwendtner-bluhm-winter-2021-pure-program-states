@@ -24,6 +24,30 @@
           "value": "此问考察要求每个信道都以单位向量编码时，精确编程是否仍能达到原有的最小量子存储维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural matrix dimensions include zero in Lean. The independent dihedral witness uses dimensions two throughout. At dP = 0, a nonempty channel family cannot have a trace-one program.",
+        "correspondence": {
+          "conclusion": "At the same dimension there must exist one exact processor with a selectable pure program for every qualifying channel. The published mixed optimum links this implication to the question at d_c.",
+          "correspondence": "At d_c Theorem 25 gives the antecedent. Conversely Theorem 31 gives dP ≥ d_c for any mixed processor, and precomposing with a CPTP compression extends a pure processor to that register without changing its embedded pure program vectors.",
+          "definitions": "Finite Kraus families model CPTP maps. Matrix conjugation models covariance, the Kronecker product models the joint input, and a normalized vector supplies a rank-one projector.",
+          "hypotheses": "The frozen claim uses a finite group, complex unitary representations with irreducible U and arbitrary V, and a natural dimension at which a density-program processor exists.",
+          "reviewer": "site-review-zWt707cRPAQ96iOQEOZFaSkzhOwZ7T3rEuphxVfAGtM",
+          "scope": "The affirmative Lean claim ranges over finite discrete groups. The counterexample has positive dimensions and also refutes the paper’s universal compact Lie group assertion.",
+          "source_statement": "Section 5 asks whether exact programming with pure programs always attains the arbitrary-density program optimum for covariant channels with irreducible input."
+        },
+        "dependencies": "The target imports Mathlib. The dimension correspondence uses Theorems 25 and 31. The proof wrapper imports Target and cites the designated refutation at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The carrier uses complex matrices indexed by Fin for each Hilbert space and its product with the program space. The source continuity convention holds automatically for the finite discrete group domain.",
+        "evidence": {
+          "audit_sha256": "316c0bbeeda3db3360811fdac59eba045ffd5df635efae43e993957914dc79a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b4e07a15f0e241ad1b6872160be830d4b57be1567ace1c5a9655ba38938b639"
+        },
+        "nonvacuity": "The pinned refutation supplies an irreducible two-dimensional U and a mixed processor of program dimension two for the order-eight dihedral group with trivial two-dimensional V.",
+        "preparer": "site-publication-73cde9954960f318ce641b5da5fff1a4dbe0b1d6",
+        "reviewer": "site-review-zWt707cRPAQ96iOQEOZFaSkzhOwZ7T3rEuphxVfAGtM",
+        "source_sha256": "e1e9e20cc941757b7a3ed55fd23809a5ef3743d66899953d1c0ee6ad39244280",
+        "target_digest": "c41bb06f90582332c9a76e4d14ca979fb6fdee0eb71a6ba7a2a1463f3a8c7c39"
+      },
       "source": {
         "authors": [
           "Martina Gschwendtner",
@@ -36,7 +60,7 @@
         "revision": "73cde9954960f318ce641b5da5fff1a4dbe0b1d6",
         "sha256": "e1e9e20cc941757b7a3ed55fd23809a5ef3743d66899953d1c0ee6ad39244280"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c41bb06f90582332c9a76e4d14ca979fb6fdee0eb71a6ba7a2a1463f3a8c7c39"
     }
   }
