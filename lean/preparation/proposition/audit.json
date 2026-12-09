@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Discrete finite groups are compact Lie groups. The target also allows empty Fin index types through its natural-number dimension convention.",
+      "clause": "representations-and-irreducibility",
+      "conclusion": "The chosen unitary representations and input irreducibility fix the channel family to which the mixed-to-pure implication applies.",
+      "definitions": "Definition 1 gives continuous unitary homomorphisms. Definition 2 and Irreducible require every common invariant complex subspace to be zero or the whole input.",
+      "dependencies": "Target lines 32–35 implement invariant subspaces of EuclideanSpace, and lines 64–67 provide the Group, Fintype, and matrix representation parameters.",
+      "hypotheses": "Only the input representation U must be irreducible. The output representation V may be trivial or reducible, and the two Hilbert-space dimensions may differ.",
+      "nonvacuity": "The pinned u_irreducible declaration establishes this hypothesis for the two-dimensional input representation of the order-eight dihedral group.",
+      "quantifiers": "For every finite G and every pair of representations into the declared input and output unitary matrix groups, the claim assumes irreducibility of U.",
+      "scope_and_credit": "Definitions 1 and 2 on paper page 3 supply the representation conventions. The finite-group restriction is explicit in the frozen manuscript and title.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At program dimension zero there is no trace-one program, so a mixed processor cannot exist if the family contains a channel. The dihedral witness uses dimension two.",
+      "clause": "channels-and-density",
+      "conclusion": "Kraus form and completeness express complete positivity and trace preservation in finite dimension. The program predicate admits both pure and mixed density matrices.",
+      "definitions": "IsChannel uses a sum of conjugations by Kraus operators and their adjoints with completeness Σᵢ Kᵢ†Kᵢ = I. IsDensity uses positivity and trace one.",
+      "dependencies": "Target lines 11–26 define the complex linear Kraus action, give its trace-preserving completeness condition, and impose positivity and unit trace on programs.",
+      "hypotheses": "The processor and each implemented T must individually satisfy the channel predicate. A general program must be an allowed density matrix on the program space.",
+      "nonvacuity": "The pinned mixed processor is a channel that discards the input and transfers the program to the output, and its selected program is a density matrix.",
+      "quantifiers": "For each channel, IsChannel requires one finite family of Kraus matrices whose formula agrees with the map on every input matrix.",
+      "scope_and_credit": "The density and channel conventions come from the paper’s preliminaries on pages 2–3. The frozen Lean code uses the finite matrix form of those conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Covariance is stated on the entire input matrix algebra. The formula remains valid when V is trivial, as in the selected counterexample.",
+      "clause": "covariance",
+      "conclusion": "The codomain of each side is the output matrix space, and the equation expresses that T intertwines the two actions by conjugation.",
+      "definitions": "Matrix star is adjoint on the coerced unitary matrices. IsCovariant applies input conjugation inside T and output conjugation to T of the input.",
+      "dependencies": "Both programmable predicates invoke IsCovariant alongside IsChannel. The representation parameters and adjoints are determined by Target lines 37–42.",
+      "hypotheses": "Both representations have the same group G. The covariance predicate is combined with IsChannel to select the entire family of eligible T.",
+      "nonvacuity": "The pinned source proves that the replacement channels in the dihedral witness satisfy this covariance relation for its fixed U and V.",
+      "quantifiers": "Definition 10 requires the identity for all input operators A and all group elements g. The Lean binders range over those same two sets.",
+      "scope_and_credit": "Paper Definition 10 on page 4 supplies this equation. The frozen manuscript uses daggers for the same adjoints written with stars in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural dimension dP fixes the same Fin dP register across the family. Each matrix input space for P uses the product Fin d₁ × Fin dP.",
+      "clause": "fixed-exact-processor",
+      "conclusion": "At zero diamond error the processor realizes T as a linear map, so equality on every input matrix captures the exact case of Definition 12.",
+      "definitions": "The processor applies a CPTP map from the joint input and program algebra to the output algebra. Matrix.kronecker encodes the product input A ⊗ π_T.",
+      "dependencies": "Target lines 46–52 use IsChannel, IsCovariant, IsDensity, and Matrix.kronecker to express the channel family and the pointwise exact relation.",
+      "hypotheses": "The processor is fixed across the whole covariant channel family. The selected program has positive semidefinite matrix and unit trace on the designated register.",
+      "nonvacuity": "The pinned dihedral specialization provides a concrete mixed processor at program dimension two, satisfying the antecedent of the proposition.",
+      "quantifiers": "At each dimension one existentially chosen P works for every CPTP covariant T. Each T has its own program state, which must work for every input matrix.",
+      "scope_and_credit": "Definition 12 and the zero-error convention on pages 5–6 give the processor semantics. The model retains a single processor for all qualifying channels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero-sized program index type the conjugate dot product is zero. At positive dimensions unit vectors are available as potential programs.",
+      "clause": "pure-program",
+      "conclusion": "Every covariant T can be programmed at the chosen dimension by a pure state if this predicate holds. The processor itself can be chosen separately from the mixed one.",
+      "definitions": "The pure density is the rank-one projector ψ_T ψ_T†. In Lean rankOneDensity is vecMulVec ψ (star ψ), and star ψ dot ψ equals one.",
+      "dependencies": "The pure clause uses rankOneDensity at Target lines 28–30 and the normalization and Kronecker equality at Target lines 54–60.",
+      "hypotheses": "The processor and T satisfy the same channel and covariance conditions as in the general-state case. Normalization is imposed on each selected vector.",
+      "nonvacuity": "The pinned obstruction uses four eligible replacement channels to rule out one pure-program processor for the two-dimensional program register.",
+      "quantifiers": "PureProgrammable chooses a processor once, then for each qualifying T chooses a unit vector that implements T on all input matrices.",
+      "scope_and_credit": "The pure-program convention appears in Remark 13 and Section 5 of the paper. The original question and the later counterexample carry their respective credits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A CPTP compression from a larger register to the d_c register can fix states supported on the original register and redirect the orthogonal complement to a fixed density state.",
+      "clause": "optimal-dimension-and-direction",
+      "conclusion": "The affirmative target asks whether a pure processor exists at the same dP. In the paper’s setting this includes attainment at d_c and follows from it by enlarging the pure register.",
+      "definitions": "Theorems 25 and 31 at zero error identify d_c as the sum of the multiplicities in the representation conjugate(U) tensor V. MixedProgrammable describes feasibility.",
+      "dependencies": "The mixed dimension identification uses the paper’s Theorems 25 and 31. The frozen implication uses MixedProgrammable and PureProgrammable at exactly the same dP.",
+      "hypotheses": "The finite-group restriction and irreducible U are explicit. The implication takes mixed feasibility at the particular dP as its antecedent.",
+      "nonvacuity": "The pinned example has nonzero matrix dimensions and a single irreducible type of multiplicity two. Its known mixed feasible dimension two equals d_c.",
+      "quantifiers": "The proposition is universal over finite groups, dimensions and admissible representations, and then over every dP where a mixed exact processor exists.",
+      "scope_and_credit": "Section 5 poses the broader compact Lie group question and credits Corollary 19 for the abelian commutant case. The finite dihedral refutation also answers the broader universal question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b4e07a15f0e241ad1b6872160be830d4b57be1567ace1c5a9655ba38938b639",
+  "repository": "lean4human/L4H-20261209-192237-F0F8-gschwendtner-bluhm-winter-2021-pure-program-states",
+  "reviewer_operation": "site-review-zWt707cRPAQ96iOQEOZFaSkzhOwZ7T3rEuphxVfAGtM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen excerpts and their Lean anchors cover the group and representation domain, input irreducibility, CPTP maps and density operators, the covariance equation, a fixed exact processor and channel-dependent program, the normalized rank-one pure program, and the same-dimension implication. Theorems 25 and 31 relate this implication to attainment at the mixed optimum. The finite-group restriction is explicit and the pinned dihedral witness satisfies the paper’s hypotheses.",
+  "source_digest": "e1e9e20cc941757b7a3ed55fd23809a5ef3743d66899953d1c0ee6ad39244280",
+  "target_id": "proposition"
+}
