@@ -64,5 +64,5 @@ def wishpool_target_prop : Prop :=
   ∀ (G : Type) [Group G] [Fintype G] (d₁ d₂ : ℕ)
     (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)
     (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ),
-    Irreducible (fun g => (U g : Matrix (Fin d₁) (Fin d₁) ℂ)) →
+    CovariantPurePrograms.Irreducible (fun g => (U g : Matrix (Fin d₁) (Fin d₁) ℂ)) →
       ∀ dP, MixedProgrammable U V dP → PureProgrammable U V dP
