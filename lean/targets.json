@@ -33,11 +33,11 @@
         "locator": "§5, Discussion, p. 21, first paragraph, the question beginning “We leave it as an open question”.",
         "path": "README.md",
         "prior_credit": "Gschwendtner, Bluhm, and Winter establish the optimum with general program states in Theorems 25 and 31 and give the affirmative answer for abelian commutants in Corollary 19 and §5. The pinned TrureTuring declaration refutes the finite-group affirmative assertion with a dihedral group of order eight and two-dimensional input, output, and program spaces. This example lies in the compact-group setting of the question.",
-        "revision": "73cde9954960f318ce641b5da5fff1a4dbe0b1d6",
-        "sha256": "e1e9e20cc941757b7a3ed55fd23809a5ef3743d66899953d1c0ee6ad39244280"
+        "revision": "9c760b48e1d4adc4428d384fa2ea3615c59a34ce",
+        "sha256": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837"
       },
       "state": "preparing",
-      "target_digest": "c41bb06f90582332c9a76e4d14ca979fb6fdee0eb71a6ba7a2a1463f3a8c7c39"
+      "target_digest": "09c3934cf358c36e293a6a7bdbe4e7428acf2e34239b09ac249d7dae373e3aa0"
     }
   }
 }
