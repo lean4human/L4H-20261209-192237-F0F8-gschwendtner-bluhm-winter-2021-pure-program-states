@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a compact group and let $U$ and $V$ be continuous unitary representations on finite-dimensional complex Hilbert spaces $\\mathcal H_1$ and $\\mathcal H_2$, respectively. Assume that $U$ is irreducible. A $UV$-covariant channel $T$ satisfies",
+      "id": "representations-and-irreducibility",
+      "lean_fragment": "  ∀ (G : Type) [Group G] [Fintype G] (d₁ d₂ : ℕ)\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ),\n    CovariantPurePrograms.Irreducible (fun g => (U g : Matrix (Fin d₁) (Fin d₁) ℂ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(U_g A U_g^\\dagger)=V_gT(A)V_g^\\dagger \\qquad (g\\in G,\\ A\\in\\mathcal B(\\mathcal H_1)).$$",
+      "id": "covariance",
+      "lean_fragment": "def CovariantPurePrograms.IsCovariant {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ)\n    (T : Matrix (Fin d₁) (Fin d₁) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ) : Prop :=\n  ∀ g ρ, T ((U g : Matrix _ _ ℂ) * ρ * star (U g : Matrix _ _ ℂ)) =\n    (V g : Matrix _ _ ℂ) * T ρ * star (V g : Matrix _ _ ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $T$ and the processor are completely positive and trace-preserving.",
+      "id": "trace-preserving-channels",
+      "lean_fragment": "noncomputable def CovariantPurePrograms.krausMap {A B : Type} [Fintype A] [DecidableEq A]\n    {r : ℕ} (K : Fin r → Matrix B A ℂ) : Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ :=\n  ∑ i : Fin r, {\n    toFun X := K i * X * (K i).conjTranspose\n    map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' c X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }\n\n/-- A channel is implemented by a finite trace-preserving Kraus family. -/\ndef CovariantPurePrograms.IsChannel {A B : Type} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (T : Matrix A A ℂ → Matrix B B ℂ) : Prop :=\n  ∃ r : ℕ, ∃ K : Fin r → Matrix B A ℂ,\n    (∑ i, (K i)ᴴ * K i) = 1 ∧ ∀ ρ, T ρ = CovariantPurePrograms.krausMap K ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An exact processor with program space $\\mathcal H_P$ is a single channel $P$ from $\\mathcal H_1\\otimes\\mathcal H_P$ to $\\mathcal H_2$ such that every $UV$-covariant channel $T$ has a program state $\\pi_T$ with\n$$P(A\\otimes\\pi_T)=T(A)\\qquad(A\\in\\mathcal B(\\mathcal H_1)).$$\n\nTheorems 25 and 31 give the minimum program dimension $d_c=\\sum_k n_k$ when arbitrary density matrices are allowed as programs",
+      "id": "exact-programming-with-density-states",
+      "lean_fragment": "def CovariantPurePrograms.MixedProgrammable {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ) (dP : ℕ) : Prop :=\n  ∃ P : Matrix (Fin d₁ × Fin dP) (Fin d₁ × Fin dP) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ,\n    IsChannel P ∧ ∀ T, IsChannel T ∧ IsCovariant U V T →\n      ∃ π : Matrix (Fin dP) (Fin dP) ℂ, IsDensity π ∧\n        ∀ ρ, P (Matrix.kronecker ρ π) = T ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A general program is positive semidefinite with trace one. A pure program is $|\\psi_T\\rangle\\langle\\psi_T|$ for a unit vector $\\psi_T$.",
+      "id": "density-and-pure-state-conditions",
+      "lean_fragment": "def CovariantPurePrograms.IsDensity {A : Type} [Fintype A] (ρ : Matrix A A ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\nnoncomputable def CovariantPurePrograms.rankOneDensity {A : Type}\n    (ψ : A → ℂ) : Matrix A A ℂ :=\n  vecMulVec ψ (star ψ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each processor is fixed across the whole channel family, and the pure-program processor may be chosen separately.",
+      "id": "exact-programming-with-pure-states",
+      "lean_fragment": "def CovariantPurePrograms.PureProgrammable {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ) (dP : ℕ) : Prop :=\n  ∃ P : Matrix (Fin d₁ × Fin dP) (Fin d₁ × Fin dP) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ,\n    IsChannel P ∧ ∀ T, IsChannel T ∧ IsCovariant U V T →\n      ∃ ψ : Fin dP → ℂ, star ψ ⬝ᵥ ψ = 1 ∧\n        ∀ ρ, P (Matrix.kronecker ρ (rankOneDensity ψ)) = T ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorems 25 and 31 give the minimum program dimension $d_c=\\sum_k n_k$ when arbitrary density matrices are allowed as programs, where $n_k$ are the multiplicities of the distinct irreducible summands in $\\overline U\\otimes V$. Section 5 asks whether one can always achieve $d_c$ with pure programs $\\pi_T=|\\psi_T\\rangle\\langle\\psi_T|$.\n\nThe Lean target expresses the affirmative answer on finite groups with the discrete topology. For every $G,U,V$ as above with $G$ finite and every program dimension $d_P$ admitting an exact processor with arbitrary density matrices, does there exist an exact processor of dimension $d_P$ with all its programs pure? An exact processor can be extended to a larger program register by embedding the original register and choosing a trace-preserving extension of its action. Thus, in the finite-group setting, the implication for all feasible $d_P$ expresses attainment at $d_c$.",
+      "id": "matching-the-mixed-optimum",
+      "lean_fragment": "/-- An affirmative answer to the pure-program dimension question over finite groups. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (d₁ d₂ : ℕ)\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ),\n    CovariantPurePrograms.Irreducible (fun g => (U g : Matrix (Fin d₁) (Fin d₁) ℂ)) →\n      ∀ dP, MixedProgrammable U V dP → PureProgrammable U V dP",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c760b48e1d4adc4428d384fa2ea3615c59a34ce",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative same-dimension implication for finite groups, with one fixed processor per program type and exact agreement on every input operator.",
+      "credit": "Martina Gschwendtner, Andreas Bluhm and Andreas Winter posed the question in Section 5 and determined the mixed optimum. TrureTuring later formalized a finite dihedral counterexample to the affirmative answer.",
+      "motivation": "An exact universal processor for a covariant channel family stores the choice of channel in its program register. The question asks whether normalized vectors can encode all choices using the smallest register available to arbitrary density programs.",
+      "statement": "Let $G$ be a compact group and let $U$ and $V$ be continuous unitary representations on finite-dimensional complex Hilbert spaces $\\mathcal H_1$ and $\\mathcal H_2$, respectively. Assume that $U$ is irreducible. A $UV$-covariant channel $T$ satisfies\n$$T(U_g A U_g^\\dagger)=V_gT(A)V_g^\\dagger \\qquad (g\\in G,\\ A\\in\\mathcal B(\\mathcal H_1)).$$\nAn exact processor with program space $\\mathcal H_P$ is a single channel $P$ from $\\mathcal H_1\\otimes\\mathcal H_P$ to $\\mathcal H_2$ such that every $UV$-covariant channel $T$ has a program state $\\pi_T$ with\n$$P(A\\otimes\\pi_T)=T(A)\\qquad(A\\in\\mathcal B(\\mathcal H_1)).$$\n\nTheorems 25 and 31 give the minimum program dimension $d_c=\\sum_k n_k$ when arbitrary density matrices are allowed as programs, where $n_k$ are the multiplicities of the distinct irreducible summands in $\\overline U\\otimes V$. Section 5 asks whether one can always achieve $d_c$ with pure programs $\\pi_T=|\\psi_T\\rangle\\langle\\psi_T|$.\n\nThe Lean target expresses the affirmative answer on finite groups with the discrete topology. For every $G,U,V$ as above with $G$ finite and every program dimension $d_P$ admitting an exact processor with arbitrary density matrices, does there exist an exact processor of dimension $d_P$ with all its programs pure? An exact processor can be extended to a larger program register by embedding the original register and choosing a trace-preserving extension of its action. Thus, in the finite-group setting, the implication for all feasible $d_P$ expresses attainment at $d_c$.",
+      "title": "Gschwendtner–Bluhm–Winter’s pure-program dimension question for finite-group covariant channels"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限群上的全称蕴含表达肯定回答。两类处理器可以分别选取，每台处理器固定服务其整族协变信道，并对任意输入算符精确实现相应信道。",
+      "credit": "Martina Gschwendtner、Andreas Bluhm 与 Andreas Winter 在第 5 节提出原问并给出混合程序最优维数。TrureTuring 后来形式化了有限二面体群的反例。",
+      "motivation": "精确处理器用程序寄存器编码待实现的协变量子信道。原问考察只允许以单位向量编码时，是否还能达到任意密度矩阵作程序时的最小寄存器维数。",
+      "statement": "设 $G$ 为紧群，$U$ 和 $V$ 分别是 $G$ 在有限维复希尔伯特空间 $\\mathcal H_1$ 和 $\\mathcal H_2$ 上的连续酉表示，并假设 $U$ 不可约。$UV$-协变量子信道 $T$ 满足\n$$T(U_g A U_g^\\dagger)=V_gT(A)V_g^\\dagger \\qquad (g\\in G,\\ A\\in\\mathcal B(\\mathcal H_1)).$$\n程序空间为 $\\mathcal H_P$ 的精确处理器是从 $\\mathcal H_1\\otimes\\mathcal H_P$ 到 $\\mathcal H_2$ 的一个固定量子信道 $P$。对每个 $UV$-协变量子信道 $T$，都有一个程序态 $\\pi_T$ 使得\n$$P(A\\otimes\\pi_T)=T(A)\\qquad(A\\in\\mathcal B(\\mathcal H_1)).$$\n\n允许以任意密度矩阵作程序时，定理 25 和 31 给出的最小程序维数是 $d_c=\\sum_k n_k$，其中 $n_k$ 是 $\\overline U\\otimes V$ 中各个不同不可约分量的重数。论文第 5 节问，若要求程序为纯态 $\\pi_T=|\\psi_T\\rangle\\langle\\psi_T|$，是否总能达到 $d_c$。\n\nLean 目标刻画这一提问在赋予离散拓扑的有限群上的肯定回答。对上述任意有限群 $G$ 及表示 $U,V$，若在某个维数 $d_P$ 上允许任意密度矩阵作程序时存在精确处理器，是否也存在一个程序维数同为 $d_P$、所有程序均为纯态的精确处理器？把原程序空间嵌入更大的寄存器，并对处理器作保迹延拓，即可提高其程序维数。因此在有限群情形，对每个可行 $d_P$ 的蕴含等价于纯程序能达到 $d_c$。",
+      "title": "Gschwendtner、Bluhm 与 Winter 的有限群协变量子信道纯程序维数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192237-F0F8-gschwendtner-bluhm-winter-2021-pure-program-states",
+  "review_scope": {
+    "boundary_cases": "Lean natural dimensions include zero. With zero input and positive program dimension a unit vector and the unique maps from the zero input suffice. With zero output and positive input there is no target channel, so any available processor serves both predicates vacuously. With zero program dimension and a nonempty channel family the mixed antecedent is false. In the remaining positive-dimensional cases padding uses a CPTP map that compresses to the original subspace and sends the complementary weight to a fixed density state.",
+    "correspondence": {
+      "conclusion": "A possibly separately chosen exact processor with pure programs is required at the same dimension for that representation pair and channel family.",
+      "correspondence": "At the mixed optimum the implication asserts pure attainability of the optimum. Isometric embedding of programs and a CPTP compression give the reverse passage from optimum attainability to every mixed-feasible dimension.",
+      "definitions": "The target uses unitary group homomorphisms, common invariant subspaces, CPTP maps in Kraus form, density matrices and normalized outer products.",
+      "hypotheses": "The input representation is irreducible, the output representation is arbitrary, and the mixed hypothesis supplies one exact processor of the specified dimension for the whole covariant family.",
+      "reviewer": "site-review-DooP1B-omXvNdcTr5hjxhIJhHGalvL-UIqJQvf2V2A8",
+      "scope": "The paper calls compact Lie groups compact groups. The frozen proposition addresses the finite discrete case, which includes the pinned counterexample to the full affirmative assertion.",
+      "source_statement": "Section 5, page 21, first paragraph asks whether exact pure program states always attain the mixed optimum for the entire UV-covariant channel family."
+    },
+    "dependencies": "Definitions 1, 2, 10 and 12, Remark 13 and Theorems 25 and 31 supply the source correspondence. Corollary 19 covers the abelian commutant case. The pinned refutation is external to the Lean target.",
+    "domains": "Finite groups act on complex finite-dimensional spaces through matrix unitary representations. The matrix model indexes the input, output and program dimensions by natural numbers.",
+    "nonvacuity": "There are mixed-feasible positive dimensions by Theorem 25. The pinned counterexample has an irreducible input, trivial output representation and program dimension two.",
+    "preparer": "site-publication-9c760b48e1d4adc4428d384fa2ea3615c59a34ce",
+    "reviewer": "site-review-DooP1B-omXvNdcTr5hjxhIJhHGalvL-UIqJQvf2V2A8",
+    "source_sha256": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837",
+    "target_digest": "09c3934cf358c36e293a6a7bdbe4e7428acf2e34239b09ac249d7dae373e3aa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martina Gschwendtner",
+      "Andreas Bluhm",
+      "Andreas Winter"
+    ],
+    "locator": "§5, Discussion, p. 21, first paragraph, the question beginning “We leave it as an open question”.",
+    "path": "README.md",
+    "prior_credit": "Gschwendtner, Bluhm, and Winter establish the optimum with general program states in Theorems 25 and 31 and give the affirmative answer for abelian commutants in Corollary 19 and §5. The pinned TrureTuring declaration refutes the finite-group affirmative assertion with a dihedral group of order eight and two-dimensional input, output, and program spaces. This example lies in the compact-group setting of the question.",
+    "revision": "9c760b48e1d4adc4428d384fa2ea3615c59a34ce",
+    "sha256": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837"
+  },
+  "source_digest": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837",
+  "sources": {
+    "README.md": {
+      "sha256": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe matrix predicates and finite-group claim are adapted from TrureTuring (Apache-2.0).\nPinned source revision: 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n-/\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nnoncomputable def CovariantPurePrograms.krausMap {A B : Type} [Fintype A] [DecidableEq A]\n    {r : ℕ} (K : Fin r → Matrix B A ℂ) : Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ :=\n  ∑ i : Fin r, {\n    toFun X := K i * X * (K i).conjTranspose\n    map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' c X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }\n\n/-- A channel is implemented by a finite trace-preserving Kraus family. -/\ndef CovariantPurePrograms.IsChannel {A B : Type} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (T : Matrix A A ℂ → Matrix B B ℂ) : Prop :=\n  ∃ r : ℕ, ∃ K : Fin r → Matrix B A ℂ,\n    (∑ i, (K i)ᴴ * K i) = 1 ∧ ∀ ρ, T ρ = CovariantPurePrograms.krausMap K ρ\n\ndef CovariantPurePrograms.IsDensity {A : Type} [Fintype A] (ρ : Matrix A A ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\nnoncomputable def CovariantPurePrograms.rankOneDensity {A : Type}\n    (ψ : A → ℂ) : Matrix A A ℂ :=\n  vecMulVec ψ (star ψ)\n\ndef CovariantPurePrograms.Irreducible {G : Type} {d : ℕ}\n    (U : G → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ W : Submodule ℂ (EuclideanSpace ℂ (Fin d)),\n    (∀ g, ∀ v ∈ W, Matrix.toEuclideanLin (U g) v ∈ W) → W = ⊥ ∨ W = ⊤\n\ndef CovariantPurePrograms.IsCovariant {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ)\n    (T : Matrix (Fin d₁) (Fin d₁) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ) : Prop :=\n  ∀ g ρ, T ((U g : Matrix _ _ ℂ) * ρ * star (U g : Matrix _ _ ℂ)) =\n    (V g : Matrix _ _ ℂ) * T ρ * star (V g : Matrix _ _ ℂ)\n\nopen CovariantPurePrograms\n\ndef CovariantPurePrograms.MixedProgrammable {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ) (dP : ℕ) : Prop :=\n  ∃ P : Matrix (Fin d₁ × Fin dP) (Fin d₁ × Fin dP) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ,\n    IsChannel P ∧ ∀ T, IsChannel T ∧ IsCovariant U V T →\n      ∃ π : Matrix (Fin dP) (Fin dP) ℂ, IsDensity π ∧\n        ∀ ρ, P (Matrix.kronecker ρ π) = T ρ\n\ndef CovariantPurePrograms.PureProgrammable {G : Type} [Group G] {d₁ d₂ : ℕ}\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ) (dP : ℕ) : Prop :=\n  ∃ P : Matrix (Fin d₁ × Fin dP) (Fin d₁ × Fin dP) ℂ → Matrix (Fin d₂) (Fin d₂) ℂ,\n    IsChannel P ∧ ∀ T, IsChannel T ∧ IsCovariant U V T →\n      ∃ ψ : Fin dP → ℂ, star ψ ⬝ᵥ ψ = 1 ∧\n        ∀ ρ, P (Matrix.kronecker ρ (rankOneDensity ψ)) = T ρ\n\n/-- An affirmative answer to the pure-program dimension question over finite groups. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (d₁ d₂ : ℕ)\n    (U : G →* Matrix.unitaryGroup (Fin d₁) ℂ)\n    (V : G →* Matrix.unitaryGroup (Fin d₂) ℂ),\n    CovariantPurePrograms.Irreducible (fun g => (U g : Matrix (Fin d₁) (Fin d₁) ℂ)) →\n      ∀ dP, MixedProgrammable U V dP → PureProgrammable U V dP\n",
+    "state": "preparing",
+    "target_digest": "09c3934cf358c36e293a6a7bdbe4e7428acf2e34239b09ac249d7dae373e3aa0"
+  },
+  "target_id": "proposition"
+}

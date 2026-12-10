@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean natural matrix dimensions include zero. The zero-dimensional cases are accounted for in the boundary analysis and the source comparison uses positive-dimensional Hilbert spaces.",
+      "clause": "representations-and-irreducibility",
+      "conclusion": "Each admissible representation pair is subject to the implication from mixed to pure exact programmability at every program dimension.",
+      "definitions": "The two monoid homomorphisms encode unitary representations. Irreducible quantifies over complex subspaces invariant under every U g.",
+      "dependencies": "Definitions 1 and 2 on paper page 3 supply continuity and the invariant-subspace test. Target lines 32–35 spell out the latter on complex Euclidean space.",
+      "hypotheses": "The discrete topology makes the finite group compact Lie and the representations continuous. The output representation V is arbitrary.",
+      "nonvacuity": "The input hypothesis is attained by the two-dimensional irreducible representation of the dihedral group of order eight used in the pinned claim.",
+      "quantifiers": "The quantifiers choose a finite group, two dimensions and two unitary representations, then assume irreducibility of the input representation.",
+      "scope_and_credit": "The paper uses compact group as shorthand for compact Lie group. A compact group with the given representations has a compact matrix-group image under the pair of representations, preserving the channel family and input irreducibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity holds automatically at the identity group element. The comparison includes all group elements and the full input operator space.",
+      "clause": "covariance",
+      "conclusion": "The source identity and IsCovariant assert that applying T after input conjugation equals applying output conjugation after T.",
+      "definitions": "Conjugate transpose gives the dagger in both unitary conjugations. The two conjugations use U at the input and V at the output.",
+      "dependencies": "Definition 10 on page 4 provides the covariance identity. Matrix star in Target lines 37–42 is conjugate transpose.",
+      "hypotheses": "The program predicates apply this condition conjunctively with IsChannel T. The covariance identity itself is an equality of output matrices.",
+      "nonvacuity": "In positive dimensions, the channel preparing the normalized output identity times the input trace supplies a covariant channel for every such pair.",
+      "quantifiers": "The covariance equation ranges over every group element and every complex input operator, after the channel T has been chosen.",
+      "scope_and_credit": "The representation pair defines the channel family independently of the processor and of the choice of mixed or pure programs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Kraus expression uses the unit matrix of the input size. Empty input has the unique zero map, and nonzero input into zero output cannot preserve trace.",
+      "clause": "trace-preserving-channels",
+      "conclusion": "The predicate represents a finite-dimensional CPTP map for each target channel and for each processor.",
+      "definitions": "Each Kraus matrix maps the input space to the output space. Its adjoint times itself contributes to the identity on the input.",
+      "dependencies": "The paper defines CPTP on page 3. The finite Kraus representation is the matrix characterization of CPTP, including on the product-index processor input.",
+      "hypotheses": "The completeness condition fixes trace preservation, and the sum of Kraus conjugations yields a completely positive complex-linear map.",
+      "nonvacuity": "The identity channel has a single identity Kraus operator. A positive-dimensional output also permits trace-and-prepare channels.",
+      "quantifiers": "For each candidate map the channel predicate quantifies over one finite Kraus family and gives its action on every input matrix.",
+      "scope_and_credit": "This is the standard finite-dimensional channel definition used by the paper. The Kraus presentation is the matrix encoding in the registered target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero program dimension, trace one cannot hold. If the channel family is nonempty the mixed premise is therefore false at that dimension.",
+      "clause": "exact-programming-with-density-states",
+      "conclusion": "The processor on the tensor input agrees exactly with the target channel as a linear map, giving the zero-error case of the paper.",
+      "definitions": "Matrix.kronecker forms the tensor input with index order input then program. The program is a matrix of the fixed program dimension.",
+      "dependencies": "Definition 12 and the first paragraph on page 6 specify exact programming at zero diamond distance. The Kraus action is linear and equality here is pointwise.",
+      "hypotheses": "Both maps obey IsChannel and each target channel obeys IsCovariant. The program chosen for a target channel obeys IsDensity.",
+      "nonvacuity": "Theorems 25 and 31 establish feasibility at the optimum in the positive-dimensional setting. The pinned finite counterexample has a mixed processor with dimension two.",
+      "quantifiers": "The order is one processor for the representation pair and dimension, every covariant channel, one density program for that channel, and all input matrices.",
+      "scope_and_credit": "An allowed density matrix can be pure or mixed. The fixed processor implements the whole family, with its program allowed to depend on T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero neither a trace-one state nor a unit vector exists. In dimension one the sole density state has a unit-vector presentation.",
+      "clause": "density-and-pure-state-conditions",
+      "conclusion": "The resulting rank-one projector is a density state and realizes the ket-bra of the source in the chosen coordinate basis.",
+      "definitions": "IsDensity is positive semidefiniteness and trace one. The rank-one matrix is the outer product of the vector and its complex-conjugate row.",
+      "dependencies": "The paper defines density operators on page 2 and displays pure programs in Remark 13. Target lines 59–60 apply the vector normalization.",
+      "hypotheses": "The pure predicate separately requires the conjugate dot product of the vector with itself to equal one.",
+      "nonvacuity": "Any coordinate basis vector in a positive-dimensional program space is normalized and produces a pure density state.",
+      "quantifiers": "For each programmed channel the associated state must obey the stated density condition, or arise from a unit vector in the pure case.",
+      "scope_and_credit": "The density and outer-product definitions implement the two types of admitted program state in the paper and in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure programs in an existing nonzero register embed isometrically in a larger register, and a CPTP compression is a left inverse on embedded states.",
+      "clause": "exact-programming-with-pure-states",
+      "conclusion": "The pure processor exactly reproduces every target channel using the channel-dependent normalized pure program.",
+      "definitions": "The unit vector indexes the same program dimension used for the mixed hypothesis and rankOneDensity supplies its matrix-valued program.",
+      "dependencies": "Definition 12 at zero error gives the map equality. Remark 13 and the first paragraph of Section 5 give the pure-state condition.",
+      "hypotheses": "The pure processor is CPTP and serves the same channel family. It can be chosen independently of the mixed processor.",
+      "nonvacuity": "The abelian-commutant case has pure programs by the construction behind Corollary 19, as noted by the authors in the discussion.",
+      "quantifiers": "Pure programmable chooses one processor first, then a unit vector for each covariant channel, then tests all input matrices.",
+      "scope_and_credit": "The independent choice of processor is part of the source question about the minimum register dimension for a pure-program implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Padding uses a CPTP compression for which the compression after isometric embedding is the identity. It preserves both exactness and the purity of encoded programs.",
+      "clause": "matching-the-mixed-optimum",
+      "conclusion": "Taking dP equal to the mixed optimum gives the paper’s affirmative assertion. Attainment at that optimum yields every larger feasible dP by padding.",
+      "definitions": "The optimum dc is the sum of multiplicities of the distinct irreducible types in the conjugate input representation tensored with the output representation.",
+      "dependencies": "Theorem 25 and the zero-error case of Theorem 31 justify the optimum. Target lines 64–68 express it by feasibility and the padding argument.",
+      "hypotheses": "Theorems 25 and 31 at zero error give a feasible mixed optimum and its matching lower bound for the irreducible-input setting.",
+      "nonvacuity": "The pinned refutation supplies a nonvacuous antecedent at dP = 2 and a false consequent with d1 = d2 = 2. Its discrete finite group is within the paper’s domain.",
+      "quantifiers": "The claim is universal over representation data and all dimensions dP, with mixed feasibility as the antecedent and pure feasibility as the consequent.",
+      "scope_and_credit": "Gschwendtner, Bluhm and Winter posed the question and established the mixed optimum. The later TrureTuring result gives the negative answer via a finite instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d77ad76a52699c17534ec977727b3c9cbb9c0a123864fc73376fe52b8d7915a",
+  "repository": "lean4human/L4H-20261209-192237-F0F8-gschwendtner-bluhm-winter-2021-pure-program-states",
+  "reviewer_operation": "site-review-DooP1B-omXvNdcTr5hjxhIJhHGalvL-UIqJQvf2V2A8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the Section 5 first-paragraph question in the finite discrete setting. It accounts for both unitary representations, input irreducibility, the whole covariant family, one CPTP processor per program type, exact equality on all inputs, the density and pure-state constraints and the same program dimension. Theorem 25 and the zero-error bound in Theorem 31, together with CPTP padding, justify the passage between the optimum and all feasible dimensions.",
+  "source_digest": "bdb2547ef0aa9b73994d2f27f22961d5aedf2c29039b218ff0e8c5b6da92c837",
+  "target_id": "proposition"
+}
